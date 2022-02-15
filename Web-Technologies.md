@@ -8,4 +8,4 @@ Recommended:
 
 Libraries/Fun Packages:
 * react-router-dom
-* confetti
+* canvas-confetti
