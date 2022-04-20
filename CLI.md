@@ -22,3 +22,12 @@ I will add things I've learned about CLI here.
 ## Moving files while saving git history
 `git mv currentpath newpath`<br/>
 ex: `git mv src/components/Banner/Banner.tsx src/components/Banner/v1/Banner.tsx`
+
+# Other CLI commands
+`code .` 
+* Opens the current directory
+* Use case: After cloning a repo, `cd` into the directory then open it via `code .`.
+
+`rm -rf node_modules && npm i`
+* Wipes the node modules and reinstalls them
+* Use case: a team member has made major versioning changes
