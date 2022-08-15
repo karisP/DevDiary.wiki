@@ -12,3 +12,6 @@ https://clicknathan.com/web-design/styling-select-elements-crossbrowser/
 
 https://www.inkoop.io/blog/setup-eslint-for-react-with-prettier-pre-commit-and-vscode/
 
+https://www.atlassian.com/git
+
+https://www.accessguide.io/
