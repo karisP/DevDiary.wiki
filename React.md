@@ -1,4 +1,4 @@
-A page about all things React.
+# Setup
 
 `npx create-react-app ./` will create the app in the current directory.
 
@@ -9,6 +9,8 @@ Adding typescript to CRA afterward will not automatically add a tsconfig.json fi
 # Component Lifecycle
 
 ![React Component Lifecycle](https://media.geeksforgeeks.org/wp-content/uploads/lifecycle_reactjs.jpg)
+
+Resource: https://www.geeksforgeeks.org/reactjs-lifecycle-components/
 
 # useEffect
 
@@ -42,7 +44,9 @@ This example will run like so...
 * update count 1
 * cleanup count 1
 
-# useCallback
+Resource: https://www.youtube.com/watch?v=3Wb9l18KoxI
+
+# Javascript Callback
 
 _callback function_: a function passed into another function as an argument, which is invoked inside the outer function to complete some kind of routine or action
 
@@ -61,4 +65,75 @@ _arrow callback_
 _synchronous callback_: execute at the same time as the high-order function
 
 _asynchronous callback_: executes after the high-order function; a callback to continue code execution after an asynchronous operation; instead of nesting callbacks use async/await or .then() promises
+
+Resource: https://www.javascripttutorial.net/javascript-callback/
+
+**Callback Queue**
+
+Anytime there is a callback it gets popped off the call stack into the callback queue. When the call stack has finished and is empty the Javascript Event loop places functions from the callback queue into the call stack. It's like they're set aside in a waiting room until they can be served with no one else in the restaurant.
+
+Resource: https://www.javascripttutorial.net/javascript-event-loop/
+
+# useCallback
+
+_useCallback_ returns the memoized version of a callback function which only changes if the dependency changes
+
+Every re-render of a component will re-create its functions unless they are wrapped in useCallback. With useCallback, it will only re-create the function if the dependencies change.
+
+In this example changeCount and changeOtherCount will be re-created on every render. That means if you changed count then both functions will be re-created.
+
+```
+const [count, setCount] = useState(0);
+const [otherCount, setOtherCount] = useState(0);
+
+const changeCount = () => {
+  setCount(count + 1);
+};
+
+const changeOtherCount = () => {
+  setOtherCount(otherCount + 1);
+};
+
+```
+
+In this example with _useCallback_, changeCount will only be re-created if count changes and changeOtherCount will only be re-created if otherCount changes. It isolates the functions so that changeCount cannot effect changeOtherCount.
+
+Good Use Case #1: it involves internalized state
+
+```
+const [count, setCount] = useState(0);
+const [otherCount, setOtherCount] = useState(0);
+
+const changeCount = useCallback(() => {
+  setCount(count + 1);
+}, [count]);
+
+const changeOtherCount = useCallback(() => {
+  setOtherCount(otherCount + 1);
+}, [otherCount]);
+
+```
+
+Good Use Case #2: useEffect with useCallback
+
+```
+const [count, setCount] = useState(0);
+
+const myCallback = useCallback(() => {
+   console.log(count);
+},[count]);      //if count has not changed then myCallback does not run; thus preventing endless useEffect calls
+
+useEffect(() => {
+  myCallback();         //calls myCallback
+}, [myCallback]);       
+```
+
+Good Use Case #3: when rendering a memoized component that contains a large list of items
+
+Bad Use Cases:
+Wrapping every click handler and small callback into a useCallback hook increases the complexity of the code. While it may not create a new instance of the callback, it still has to render the useCallback hook and memoize its contents. The cost of re-creating small callbacks does not exceed the cost of hooks and memoization.
+
+Resources: https://reactjs.org/docs/hooks-reference.html#usecallback & https://www.youtube.com/watch?v=V82kM9otV-M & https://dmitripavlutin.com/react-usecallback/
+
+
 
