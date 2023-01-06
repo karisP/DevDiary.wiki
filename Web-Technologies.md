@@ -9,3 +9,5 @@ Recommended:
 Libraries/Fun Packages:
 * react-router-dom
 * canvas-confetti
+* react-hook-form
+* testing-library/react
