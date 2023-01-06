@@ -10,7 +10,15 @@ Adding typescript to CRA afterward will not automatically add a tsconfig.json fi
 
 ![React Component Lifecycle](https://media.geeksforgeeks.org/wp-content/uploads/lifecycle_reactjs.jpg)
 
-Resource: https://www.geeksforgeeks.org/reactjs-lifecycle-components/
+Render and re-render happen every time the state of a component changes. Not only does the component with the state re-render, but all of the child components re-render. This poses some performance issues unless we optimize.
+
+Optimization Methods:
+
+1. useMemo to wrap components
+2. Add key to elements that are in a map
+3. Separate the state and the element into its own component with no child components.
+
+Resources: https://www.geeksforgeeks.org/reactjs-lifecycle-components/ & https://felixgerschau.com/react-rerender-components/
 
 # useEffect
 
