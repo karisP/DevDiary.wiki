@@ -135,5 +135,21 @@ Wrapping every click handler and small callback into a useCallback hook increase
 
 Resources: https://reactjs.org/docs/hooks-reference.html#usecallback & https://www.youtube.com/watch?v=V82kM9otV-M & https://dmitripavlutin.com/react-usecallback/
 
+# Debouncing and Throttling Events
+
+These are useful for scroll events, resizing events, typing in filter inputs, and making multiple API requests.
+
+_debounce_: Grouping a sudden burst of events (like keystrokes) into a single one.
+
+_throttle_: Guaranteeing a constant flow of executions every X milliseconds. Like checking every 200ms your scroll position to trigger a CSS animation.
+
+<img width="715" alt="Screen Shot 2023-01-06 at 1 41 12 PM" src="https://user-images.githubusercontent.com/42557377/211077605-da6099e3-43c5-4765-8260-b21e8154fa9f.png">
+
+Do not forget to do a cleanup with useEffect when dealing with debounce and throttle so that the function does not trigger after it has unmounted.
+
+useMemo is preferred because it stores the dependencies as well as the memoized function. useCallback may throw some ESlint errors about exhaustive dependencies.
+
+Resources: https://css-tricks.com/debouncing-throttling-explained-examples/ & https://dmitripavlutin.com/react-throttle-debounce/#2-debouncing-a-callback-the-first-attempt & https://kyleshevlin.com/debounce-and-throttle-callbacks-with-react-hooks
+
 
 
