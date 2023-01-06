@@ -15,3 +15,7 @@ https://www.inkoop.io/blog/setup-eslint-for-react-with-prettier-pre-commit-and-v
 https://www.atlassian.com/git
 
 https://www.accessguide.io/
+
+https://felixgerschau.com/react-rerender-components/
+
+https://reactresources.com/
