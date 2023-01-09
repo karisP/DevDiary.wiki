@@ -18,7 +18,7 @@ Optimization Methods:
 2. Add key to elements that are in a map
 3. Separate the state and the element into its own component with no child components.
 
-Resources: https://www.geeksforgeeks.org/reactjs-lifecycle-components/ & https://felixgerschau.com/react-rerender-components/
+Resources: https://www.geeksforgeeks.org/reactjs-lifecycle-components/ & https://felixgerschau.com/react-rerender-components/ & https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/
 
 # useEffect
 
