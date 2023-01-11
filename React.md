@@ -141,6 +141,14 @@ Good Use Case #3: when rendering a memoized component that contains a large list
 Bad Use Cases:
 Wrapping every click handler and small callback into a useCallback hook increases the complexity of the code. While it may not create a new instance of the callback, it still has to render the useCallback hook and memoize its contents. The cost of re-creating small callbacks does not exceed the cost of hooks and memoization.
 
+**Discussion with a Lead Dev about useCallback:**
+
+"In the past, I’ve usually added them in an as-needed situation as I see things rendering way more than they need to. Classic example is a list view of some sort that has a bunch of children, but maybe a button that does the same thing for all of them. Skipping that re-render for a long list is a big benefit."
+
+Should every function that is being passed through props to a child component be wrapped in useCallback because new instances should affect the child component?
+
+"If a parent component had its own state that didn’t affect the children and it was passing a function down, it would still render all the children when the parent state changes (‘cause the function definition is different on that render). But if you wrap the useCallback around that function, the parent state can change and it’ll pass a stable function down to the children and skip the render if you memo that child."
+
 Resources: https://reactjs.org/docs/hooks-reference.html#usecallback & https://www.youtube.com/watch?v=V82kM9otV-M & https://dmitripavlutin.com/react-usecallback/
 
 # Debouncing and Throttling Events
