@@ -1,1 +1,2 @@
-I will be posting fun facts about css here.
+
+`<TextComponent style={textStyle || styles.text}>` can be rewritten as `<TextComponent style={{...styles.text, ...textStyle}}>`. That way it's not either or rather but both or override only what is wanted.
